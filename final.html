@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="beachhhhpic.jpg" type="image/x-icon"/>
+    <title>Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .setting-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+        }
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+        .logout, .about, .team {
+            padding: 10px 0;
+            margin-top: 20px;
+            text-align: center;
+            color: #007BFF;
+            cursor: pointer;
+        }
+        .logout:hover, .about:hover, .team:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="section-title">Account Settings</div>
+        <div class="setting-item" onclick="navigateToFinal()">Profile</div>
+        <div class="setting-item" onclick="navigateToFinal()">Notifications</div>
+        <div class="setting-item" onclick="navigateToFinal()">Location</div>
+        <div class="setting-item" onclick="navigateToFinal()">Map style</div>
+        <div class="setting-item" onclick="navigateToFinal()">Languages</div>
+        <br>
+        
+        <div class="section-title">Support</div>
+        
+        
+        <div class="setting-item" onclick="navigateToFinal()">Get help with a reservation</div>
+        <div class="setting-item" onclick="navigateToFinal()">Report a safety concern</div>
+        
+        <div class="logout" onclick="navigateToFinal()">Log out</div>
+        <div class="about" onclick="navigateToAbout()">About this app</div>
+        <div class="team" onclick="navigateToTeam()">Team Members</div>
+    </div>
+
+    <script>
+        function navigateToFinal() {
+            window.location.href = "final.html";
+        }
+
+        function navigateToAbout() {
+            window.location.href = "aboutus.html";
+        }
+
+        function navigateToTeam() {
+            window.location.href = "team.html";
+        }
+    </script>
+</body>
+</html>

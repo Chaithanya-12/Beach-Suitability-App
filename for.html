@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="beachhhhpic.jpg" type="image/x-icon"/>
+    <title>Weather Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #007BFF;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .map {
+            width: 100%;
+            height: 200px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/3/3b/India_blank_map.svg') no-repeat center center;
+            background-size: cover;
+            position: relative;
+        }
+
+        .search-bar {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 15px;
+            border-radius: 20px;
+            width: 80%;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .data {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .data:last-child {
+            border-bottom: none;
+        }
+
+        .data span {
+            font-size: 16px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #f1f1f1;
+        }
+
+        .footer button {
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        .footer button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Weather</h1>
+        </div>
+
+        <div class="map">
+            <div class="search-bar">
+                <input type="text" placeholder="Where to go?">
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="data">
+                <span>San Francisco 15&deg;</span>
+                <span>Mostly Clear</span>
+            </div>
+            <div class="data">
+                <span>Sun</span>
+                <span>12&deg; - 18&deg;</span>
+            </div>
+            <div class="data">
+                <span>Mon</span>
+                <span>15&deg; - 17&deg;</span>
+            </div>
+            <div class="data">
+                <span>Tue</span>
+                <span>14&deg; - 18&deg;</span>
+            </div>
+            <div class="data">
+                <span>Wed</span>
+                <span>15&deg; - 20&deg;</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button onclick="viewForecastMap()">View Details</button>
+            <button onclick="goToSettings()">Settings</button>
+        </div>
+    </div>
+
+    <script>
+       
+        function goToSettings() {
+            window.location.href = "final.html";
+        }
+    </script>
+</body>
+</html>

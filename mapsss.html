@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="beachhhhpic.jpg" type="image/x-icon"/>
+    <title>BeachAlerts</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #eef2f5;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 70%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 20px 0 0 20px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-bar button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #007BFF;
+            color: #fff;
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .search-bar button:hover {
+            background-color: #0056b3;
+        }
+
+        .map {
+            flex: 1;
+            height: 60vh;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/3/3b/India_blank_map.svg') no-repeat center center;
+            background-size: cover;
+            position: relative;
+        }
+
+        .marker {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: #ff4b5c;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translate(-50%, -50%) translateY(0);
+            }
+            to {
+                transform: translate(-50%, -50%) translateY(-10px);
+            }
+        }
+
+        .beach-list {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+
+        .beach-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            justify-content: space-between;
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .beach-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .beach-item img {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            margin-right: 10px;
+        }
+
+        .beach-item div {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .beach-item button {
+            padding: 5px 15px;
+            border: none;
+            background-color: #007BFF;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .beach-item button:hover {
+            background-color: #0056b3;
+        }
+
+        .beach-item span {
+            font-size: 14px;
+            color: #666;
+        }
+    </style> 
+</head>
+<body>
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search for beaches...">
+            <button onclick="searchBeaches()">Search</button>
+        </div>
+        <div id="map" class="map">
+            <!-- Static markers for beaches -->
+            <div class="marker" style="top: 30%; left: 70%;" title="Marina Beach, Chennai"></div>
+            <div class="marker" style="top: 60%; left: 80%;" title="Kanniyakumari Beach"></div>
+            <div class="marker" style="top: 50%; left: 75%;" title="Varkala Beach, Kerala"></div>
+            <div class="marker" style="top: 40%; left: 50%;" title="Baga Beach, Goa"></div>
+        </div>
+        <div class="beach-list" id="beach-list">
+            <!-- Beach data will be inserted here by JavaScript -->
+        </div>
+    </div>
+    <script>
+        const beaches = [
+            { name: 'Marina Beach, Chennai', weather: 'Partly cloudy', safety: 'Safe', hygiene: 'Clean', forecast: 'Mild', waves: 'Moderate', image: 'Marina Beach, Chennai.jpg' },
+            { name: 'Kanniyakumari Beach', weather: 'Sunny', safety: 'Safe', hygiene: 'Clean', forecast: 'Clear', waves: 'Calm', image: 'Kanniyakumari Beach.jpg' },
+            { name: 'Varkala Beach, Kerala', weather: 'Rainy', safety: 'Not Safe', hygiene: 'Polluted', forecast: 'Stormy', waves: 'High', image: 'Varkala Beach, Kerala.jpg' },
+            { name: 'Baga Beach, Goa', weather: 'Sunny', safety: 'Safe', hygiene: 'Clean', forecast: 'Clear', waves: 'Calm', distance: '100km', image: 'Baga Beach, Goa.jpg' }
+        ];
+
+        function displayBeaches(beachList) {
+            const beachListElement = document.getElementById('beach-list');
+            beachListElement.innerHTML = '';
+
+            beachList.forEach(beach => {
+                const beachItem = document.createElement('div');
+                beachItem.className = 'beach-item';
+                beachItem.innerHTML = `
+                    <img src="${beach.image}" alt="${beach.name}">
+                    <div>
+                        <strong>${beach.name}</strong>
+                        <span>Weather: ${beach.weather}</span>
+                        <span>Safety: ${beach.safety}</span>
+                        <span>Forecast: ${beach.forecast}</span>
+                        <span>Waves: ${beach.waves}</span>
+                        <span>Distance: ${beach.distance}</span>    
+                    </div>
+                    <button onclick="details('${beach.name}', '${beach.safety}', '${beach.hygiene}', '${beach.forecast}', '${beach.waves}', '${beach.weather}')">Details</button>
+                `;
+                beachListElement.appendChild(beachItem);
+            });
+        }
+
+        function details(name, safety, hygiene, forecast, waves, weather) {
+            window.location.href = `info.html?name=${name}&safety=${safety}&hygiene=${hygiene}&forecast=${forecast}&waves=${waves}&weather=${weather}`;
+        }
+
+        function searchBeaches() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const filteredBeaches = beaches.filter(beach => beach.name.toLowerCase().includes(query));
+            displayBeaches(filteredBeaches);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            displayBeaches(beaches);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="beachhhhpic.jpg" type="image/x-icon"/>
+    <title>BeachAlerts</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .illustration img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .notification, .login-page {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .notification:hover, .login-page:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        h1, h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #007BFF;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            background-color: #555;
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background-color: #333;
+        }
+
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            width: 80%;
+            max-width: 400px;
+            z-index: 1000;
+            text-align: left;
+        }
+
+        .popup h2 {
+            margin-top: 0;
+        }
+
+        .popup p {
+            color: #666;
+        }
+
+        .popup .popup-buttons {
+            text-align: right;
+        }
+
+        .popup .popup-button {
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .popup .popup-button:hover {
+            background-color: #0056b3;
+        }
+
+        .popup .popup-cancel {
+            background-color: #555;
+        }
+
+        .popup .popup-cancel:hover {
+            background-color: #333;
+        }
+
+        .form-input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #007BFF;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .social-button {
+            flex: 1;
+            padding: 10px 0;
+            margin: 5px;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .social-button:hover {
+            background-color: #0056b3;
+        }
+
+        .social-button.google {
+            background-color: #db4a39;
+        }
+
+        .social-button.google:hover {
+            background-color: #bf392b;
+        }
+
+        .social-button.apple {
+            background-color: #333;
+        }
+
+        .social-button.apple:hover {
+            background-color: #111;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="illustration">
+            
+        </div>
+        <div class="notification" id="notification">
+            <img src="noti.jpg" alt="Notification Illustration">
+            <h1>Welcome to BeachAlerts</h1>
+            <p>Notifications are important for your safety, and we won't spam you.</p>
+            <button class="btn-primary" onclick="turnOnNotifications()">Turn on notifications</button>
+            <button class="btn-secondary" onclick="notNow()">Not Now</button>
+        </div>
+        <div class="login-page" id="login-page" style="display: none;">
+            <h2>Coastal safety</h2>
+            <p>Know before you go. Stay safe in the water. Get real-time safety alerts and use our interactive map to find safe beaches near you.</p>
+            <form>
+                <input type="email" class="form-input" placeholder="Email address" required><br>
+                <input type="password" class="form-input" placeholder="Password" required><br>
+                <a href="mapsss.html" class="btn-primary">Continue</a>
+            </form>
+            <p>By continuing, you agree to the <a href="terms.html">Terms of Use</a>. Read our <a href="terms.html">Privacy Policy</a>.</p>
+            <div class="social-buttons">
+                <button class="social-button google" onclick="continueWithGoogle()">Continue with Google</button>
+                <button class="social-button apple" onclick="continueWithApple()">Continue with Apple</button>
+            </div>
+        </div>
+    </div>
+    <div id="popup" class="popup" style="display: none;">
+        <h2>Welcome to BeachAlerts</h2>
+        <p>'BeachAlerts' would like to send you notifications. Notifications may include alerts, sounds, and icon badges. These can be configured in settings.</p>
+        <div class="popup-buttons">
+            <button class="popup-button" onclick="allowNotifications()">Allow</button>
+            <button class="popup-button popup-cancel" onclick="cancelPopup()">Cancel</button>
+        </div>
+    </div>
+    <script>
+        function turnOnNotifications() {
+            document.getElementById('popup').style.display = 'block';
+        }
+
+        function notNow() {
+            alert('Notifications not turned on.');
+        }
+
+        function allowNotifications() {
+            document.getElementById('popup').style.display = 'none';
+            document.getElementById('notification').style.display = 'none';
+            document.getElementById('login-page').style.display = 'block';
+        }
+
+        function cancelPopup() {
+            document.getElementById('popup').style.display = 'none';
+            alert('Notifications not turned on.');
+        }
+
+        function continueWithGoogle() {
+            alert('Continuing with Google...');
+        }
+
+        function continueWithApple() {
+            alert('Continuing with Apple...');
+        }
+    </script>
+</body>
+</html>

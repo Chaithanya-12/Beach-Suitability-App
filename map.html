@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Beach Locator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .search-bar input {
+            width: 70%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        .search-bar button {
+            padding: 10px;
+            border: none;
+            background-color: #007BFF;
+            color: #fff;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+
+        .search-bar button:hover {
+            background-color: #0056b3;
+        }
+
+        .map {
+            flex: 1;
+            height: 50vh;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background-color: #e3e3e3;
+            position: relative;
+        }
+
+        .marker {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: red;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .beach-list {
+            background-color: #f9f9f9;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .beach-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .beach-item img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .beach-item div {
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search for beaches...">
+            <button onclick="searchBeaches()">Search</button>
+        </div>
+        <div id="map" class="map">
+            <!-- Static markers for beaches -->
+            <div class="marker" style="top: 30%; left: 70%;" title="Marina Beach, Chennai"></div>
+            <div class="marker" style="top: 60%; left: 80%;" title="Kanniyakumari Beach"></div>
+            <div class="marker" style="top: 50%; left: 75%;" title="Varkala Beach, Kerala"></div>
+            <div class="marker" style="top: 40%; left: 50%;" title="Baga Beach, Goa"></div>
+        </div>
+        <div class="beach-list" id="beach-list">
+            <!-- Beach data will be inserted here by JavaScript -->
+        </div>
+    </div>
+    <script>
+        const beaches = [
+            { name: 'Marina Beach, Chennai', weather: 'Partly cloudy', safety: 'Safe', forecast: 'Mild', waves: 'Moderate', image: 'marina-beach.jpg' },
+            { name: 'Kanniyakumari Beach', weather: 'Sunny', safety: 'Safe', forecast: 'Clear', waves: 'Calm', image: 'kanniyakumari-beach.jpg' },
+            { name: 'Varkala Beach, Kerala', weather: 'Rainy', safety: 'Not Safe', forecast: 'Stormy', waves: 'High', image: 'varkala-beach.jpg' },
+            { name: 'Baga Beach, Goa', weather: 'Sunny', safety: 'Safe', forecast: 'Clear', waves: 'Calm', image: 'baga-beach.jpg' }
+        ];
+
+        function displayBeaches(beachList) {
+            const beachListElement = document.getElementById('beach-list');
+            beachListElement.innerHTML = '';
+
+            beachList.forEach(beach => {
+                const beachItem = document.createElement('div');
+                beachItem.className = 'beach-item';
+                beachItem.innerHTML = `
+                    <img src="${beach.image}" alt="${beach.name}">
+                    <div>
+                        <strong>${beach.name}</strong>
+                        <span>Weather: ${beach.weather}</span>
+                        <span>Safety: ${beach.safety}</span>
+                        <span>Forecast: ${beach.forecast}</span>
+                        <span>Waves: ${beach.waves}</span>
+                    </div>
+                `;
+                beachListElement.appendChild(beachItem);
+            });
+        }
+
+        function searchBeaches() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const filteredBeaches = beaches.filter(beach => beach.name.toLowerCase().includes(query));
+            displayBeaches(filteredBeaches);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            displayBeaches(beaches);
+        });
+    </script>
+</body>
+</html>

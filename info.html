@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="beachhhhpic.jpg" type="image/x-icon"/>
+    <title>Beach Info</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            background-color: #2e86de;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            font-size: 16px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .content h2 {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .data {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .data span {
+            font-size: 16px;
+        }
+
+        .warning {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .interactive-data {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+
+        .interactive-data span {
+            display: block;
+            font-size: 16px;
+            margin: 5px 0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f1f1f1;
+        }
+
+        .footer button {
+            background-color: #2e86de;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .footer button:hover {
+            background-color: #2163b6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Ocean Beach</h1>
+            <p>15&deg; Mostly Sunny</p>
+            <p>Suitability: <strong>Good</strong></p>
+        </div>
+
+        <div class="content">
+            <h2>Beach Data</h2>
+            <div class="data">
+                <span>Tide</span>
+                <span>3.5ft</span>
+            </div>
+            <div class="data">
+                <span>Temperature</span>
+                <span>56&deg;</span>
+            </div>
+            <div class="data">
+                <span>Wind</span>
+                <span>10mph</span>
+            </div>
+            <div class="data">
+                <span>Swell</span>
+                <span>7ft</span>
+            </div>
+
+            <div class="warning">
+                <p><strong>Warning:</strong> High Surf Advisory through 1 PM</p>
+            </div>
+
+            <div class="data">
+                <span>Water Quality</span>
+                <span>Good</span>
+            </div>
+
+            <div class="interactive-data">
+                <h2>Wave Detection</h2>
+                <span>Height: 4.2ft</span>
+                <span>Frequency: 5 waves per minute</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button onclick="redirectToForecast()">Forecast Map</button>
+        </div>
+    </div>
+    <script>
+        function redirectToForecast() {
+            window.location.href = 'for.html';
+        }
+    </script>
+</body>
+</html>

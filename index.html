@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="beachhhhpic.jpg" type="image/x-icon"/>
+  <title>BeachAlerts</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .header {
+      background: url('beach-background.jpg') no-repeat center center/cover;
+      height: 200px;
+    }
+    .content {
+      text-align: center;
+      padding: 20px;
+    }
+    .content h1 {
+      font-size: 1.8rem;
+      margin: 10px 0;
+    }
+    .content p {
+      font-size: 1rem;
+      color: #555;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .grid img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .button {
+      background-color: #007BFF;
+      color: white;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      display: inline-block;
+      font-size: 1rem;
+      margin-top: 10px;
+    }
+    .button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header"></div>
+    <div class="content">
+        <img src="ccolboss.jpg" height="300">
+      <h1>Welcome to BeachAlerts</h1>
+      <p>We alert you when the conditions are right for your favorite activities.</p>
+      <div class="grid">
+        <img src="sunrise.jpg" alt="Sunrise">
+        <img src="kayak.jpg" alt="Kayaking">
+        <img src="surf.jpg" alt="Surfing">
+        <img src="resorts.jpg" alt="resort" height="50" width="100">
+      </div>
+      <a href="notification.html" class="button">Continue</a>
+    </div>
+  </div>
+  
+</body>
+</html>
